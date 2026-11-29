@@ -1,0 +1,75 @@
+services:
+  poll-client:
+    build: 
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: poll-client
+    ports:
+      - "${FRONTEND_PORT}:80"
+    networks:
+      - frontend-net
+  poll-server:
+    build: 
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: poll-server
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - DB_NAME=poll_manager_db
+    ports:
+      - "${BACKEND_PORT}:3000"
+    networks:
+      - frontend-net
+      - db-net
+    depends_on:
+      poll-db:
+        condition: service_healthy
+  poll-db:
+    build: 
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: poll-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: poll_manager_db
+    volumes:
+      - poll-db-data:/var/lib/mysql
+    networks:
+      - db-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  poll-backup:
+    container_name: poll-backup
+    image: databasus/databasus:latest
+    ports:
+      - "${BACKUP_PORT}:4005"
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - DB_NAME=poll_manager_db
+      - BACKUP_SCHEDULE=0 0 * * *
+    volumes:
+      - ./backup:/app/backups
+    healthcheck:
+      test: ["CMD", "databasus", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - db-net                
+    depends_on:
+      - poll-db
+
+networks:
+  frontend-net:
+    driver: bridge
+  db-net:
+    driver: bridge
+    internal: true
+volumes:
+  poll-db-data:

@@ -52,6 +52,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     sequelize,
     modelName: 'Polls',
+    tableName: 'polls'
   });
   return Polls;
 };

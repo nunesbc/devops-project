@@ -1,12 +1,12 @@
 # Base Image
-FROM node:14-alpine
+FROM node:18-alpine
 
 WORKDIR /usr/app
 # install dependencies
-COPY ./package.json ./
+COPY package*.json ./
 RUN npm install
-COPY ./ ./
+COPY . .
 
 # Default command
-CMD ["sh", "-c", "npx sequelize-cli db:create || true && npx sequelize-cli db:migrate && node server.js"]
+CMD ["sh", "-c", "npx sequelize-cli db:migrate || true && node server.js"]
 EXPOSE 3000

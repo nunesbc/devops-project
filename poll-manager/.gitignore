@@ -7,6 +7,15 @@
 /client/.pnp
 /client/.pnp.js
 /server/node_modules
+/server/.env
+/client/dist/
+/client/out/
+/client/.tmp/
+/client/.cache/
+/client/npm-debug.log*
+/client/yarn-debug.log*
+/client/yarn-error.log*
+/client/pnpm-debug.log*
 
 # testing
 /client/coverage
@@ -24,3 +33,12 @@
 /client/npm-debug.log*
 /client/yarn-debug.log*
 /client/yarn-error.log*
+/backup/
+
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -6,8 +6,9 @@ module.exports = {
         return newPoll.id;
     },
     getPolls: async function (page) {
+        const pageNum = parseInt(page, 10) || 1
         const limit = 9;
-        const offset = (page - 1) * limit;
+        const offset = (pageNum - 1) * limit;
         const response = await Polls.findAndCountAll(
             {
                 limit: limit,
