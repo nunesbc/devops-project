@@ -1,0 +1,73 @@
+include:
+  - ../poll-manager/docker-compose.yml
+  - ../note-taking/docker-compose.yml
+services:
+  traefik:
+    image: traefik:v3.7
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - "--api.dashboard=true"
+
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=proxy-net"
+
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.dashboard.rule=Host(`dashboard.localhost`)"
+      - "traefik.http.routers.dashboard.service=api@internal"
+      - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
+      - "traefik.http.middlewares.dashboard-auth.basicauth.users=${BASIC_AUTH_USERS}"
+  my-game:
+    build: 
+      context: ../my-game
+      dockerfile: Dockerfile
+    container_name: my-game
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.my-game.rule=Host(`mygame.localhost`)"
+      - "traefik.http.services.my-game.loadbalancer.server.port=80"
+      - "traefik.http.routers.my-game.middlewares=my-game-auth"
+      - "traefik.http.middlewares.my-game-auth.basicauth.users=${BASIC_AUTH_USERS}"
+  groenwinkel:
+    build: 
+      context: ../groenwinkel
+      dockerfile: Dockerfile
+    container_name: groenwinkel
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.groenwinkel.rule=Host(`groenwinkel.localhost`)"
+      - "traefik.http.services.groenwinkel.loadbalancer.server.port=80"
+      - "traefik.http.routers.groenwinkel.middlewares=groenwinkel-auth"
+      - "traefik.http.middlewares.groenwinkel-auth.basicauth.users=${BASIC_AUTH_USERS}"
+  statische-pagina:
+    build: 
+      context: ../statische-pagina
+      dockerfile: Dockerfile
+    container_name: statische-pagina
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.statische-pagina.rule=Host(`devops.localhost`)"
+      - "traefik.http.services.statische-pagina.loadbalancer.server.port=80"
+      - "traefik.http.routers.statische-pagina.middlewares=statische-pagina-auth"
+      - "traefik.http.middlewares.statische-pagina-auth.basicauth.users=${BASIC_AUTH_USERS}"
+networks:
+  proxy-net:
+    external: true
+
