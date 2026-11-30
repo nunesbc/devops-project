@@ -22,6 +22,7 @@ FROM nginx:alpine
 RUN rm -rf /usr/share/nginx/html/*
 # Copy the build from the first stage to the Nginx container
 COPY --from=build /app/build /usr/share/nginx/html/
+COPY default.conf /etc/nginx/conf.d/default.conf
 # Expose port 80 for Nginx
 EXPOSE 80
 # Start Nginx

@@ -7,3 +7,12 @@ services:
     volumes:
       - ./memos-data:/var/opt/memos
     restart: unless-stopped
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true" 
+      - "traefik.http.routers.memos.rule=Host(`note-taking.localhost`)"
+      - "traefik.http.services.memos.loadbalancer.server.port=5230"
+networks:
+  proxy-net:
+    external: true

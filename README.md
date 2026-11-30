@@ -30,3 +30,15 @@ https://medium.com/@x0goe/how-to-backup-mysql-in-docker-5-strategies-that-actual
 ref front-end 
 https://www.docker.com/blog/how-to-dockerize-react-app/
 https://medium.com/@kiruthikaganesan757/containerizing-my-react-js-app-with-docker-00814df009b6
+
+docker compose up -d --build
+docker compose down
+
+traefic ref
+
+https://doc.traefik.io/traefik/master/setup/docker/
+https://doc.traefik.io/traefik/master/reference/routing-configuration/http/middlewares/basicauth/
+https://doc.traefik.io/traefik/reference/install-configuration/api-dashboard/
+https://www.ssdnodes.com/blog/traefik-as-a-reverse-proxy-for-multiple-hosts-docker-compose/
+https://medium.com/@patilruchira611/reverse-proxies-traefik-how-it-actually-works-bd0357eccdcf
+https://www.jewhurst.com/deploying-traefik-as-a-reverse-proxy/
