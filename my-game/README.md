@@ -1,8 +1,5 @@
 # Title: Rock paper scissors lizard Spock
 
-
-https://barbaracristinanunes.github.io/rock-paper-scissors-lizard-spock/
-
 - Repository: `rock-paper-scissors-lizard-spock`
 - Type of Challenge: `Learning Challenge`
 - Duration: take your time
