@@ -7,6 +7,10 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+    environment:
+      - TS_AUTHKEY=laptop-2ikq03qo.tail13c765.ts.net  # 👈 Cole sua chave aqui
+      - TS_EXTRA_ARGS=--funnel=80
+      - TS_STATE_DIR=/var/lib/tailscale
     command:
       - "--api.dashboard=true"
 
@@ -20,6 +24,11 @@ services:
       - "8080:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - ./tailscale-state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     networks:
       - proxy-net
     labels:
@@ -63,7 +72,7 @@ services:
       - proxy-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.statische-pagina.rule=Host(`devops-project.localhost`)"
+      - "traefik.http.routers.statische-pagina.rule=Host(`devops-project.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathPrefix(`/`))"
       - "traefik.http.services.statische-pagina.loadbalancer.server.port=80"
       - "traefik.http.routers.statische-pagina.middlewares=statische-pagina-auth"
       - "traefik.http.middlewares.statische-pagina-auth.basicauth.users=${BASIC_AUTH_USERS}"
