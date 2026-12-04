@@ -11,8 +11,18 @@ services:
       - proxy-net
     labels:
       - "traefik.enable=true" 
-      - "traefik.http.routers.memos.rule=Host(`note-taking.localhost`)"
-      - "traefik.http.services.memos.loadbalancer.server.port=5230"
+      
+      - "traefik.http.routers.memos-root.rule=Host(`note-taking.localhost`) && Path(`/`)"
+      - "traefik.http.routers.memos-root.priority=10"
+      - "traefik.http.routers.memos-root.middlewares=memos-auth"
+      - "traefik.http.routers.memos-root.service=memos-service"
+      
+      - "traefik.http.routers.memos-public.rule=Host(`note-taking.localhost`)"
+      - "traefik.http.routers.memos-public.priority=1"
+      - "traefik.http.routers.memos-public.service=memos-service"
+      
+      - "traefik.http.services.memos-service.loadbalancer.server.port=5230"
+      - "traefik.http.middlewares.memos-auth.basicauth.users=${BASIC_AUTH_USERS}"
 networks:
   proxy-net:
     external: true

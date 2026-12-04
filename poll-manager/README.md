@@ -51,12 +51,19 @@ The **Poll Manager** project is a full-stack, microservices-based voting applica
     * *Stage 2*: Uses `nginx:alpine` to copy and serve the built static production files from `/usr/share/nginx/html`.
   * **Port Mapping**: `"80:80"` (Accessible in browser at `http://localhost`).
   * **Network**: `frontend-net`.
+  * **Internal connection with poll-server (default.config)**: To allow `poll-client` to communicate with `poll-server` without public API exposure, the `poll-client` Nginx server is configured with a reverse proxy location block:
+  ```nginx
+  location /api/ {
+      proxy_pass http://poll-server:3000/; # Forwards calls internally across frontend-net/proxy-net
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+  }
+  ```
 
 * **`poll-server` (Backend)**:
   * **Technology**: Node.js (`v18-alpine`), Express API, Sequelize ORM.
   * **Docker Setup**: Installs dependencies and executes a custom Bash startup entrypoint. The script verifies database existence and automatically runs Sequelize table migrations (`npx sequelize-cli db:migrate`).
   * **Health Check & Startup**: Utilizes Docker `healthcheck` on `poll-db` to wait until MySQL is fully ready before executing migrations.
-  * **Port Mapping**: `"3001:3000"` (Handles HTTP API requests from browser at `http://localhost:3001`).
   * **Networks**: `frontend-net` and `db-net`.
 
 * **`poll-db` (Database)**:
@@ -207,6 +214,15 @@ Het **Poll Manager** project is een full-stack stemapplicatie gebaseerd op micro
     * *Stap 2*: Gebruikt `nginx:alpine` om de gebouwde productiebestanden te kopiëren en te serveren vanuit `/usr/share/nginx/html`.
   * **Poortmapping**: `"80:80"` (Toegankelijk in de browser via `http://localhost`).
   * **Netwerk**: `frontend-net`.
+  * **Interne verbinding met poll-server (default.config)**: 
+  Om communicatie tussen `poll-client` en `poll-server` mogelijk te maken zonder de API publiek bloot te stellen, is de Nginx-server van `poll-client` uitgerust met een proxy location block:
+  ```nginx
+  location /api/ {
+      proxy_pass http://poll-server:3000/; # Stuurt verzoeken intern door via frontend-net/proxy-net
+      proxy_set_header Host $host;
+      proxy_set_header X-Real-IP $remote_addr;
+  }
+  ```
 
 * **`poll-server` (Backend)**:
   * **Technologie**: Node.js (`v18-alpine`), Express API, Sequelize ORM.
