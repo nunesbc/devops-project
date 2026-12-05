@@ -9,9 +9,12 @@ services:
       - proxy-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.poll-client.rule=Host(`poll-manager.localhost`)"
+      - "traefik.http.routers.poll-client.rule=Host(`poll-client.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && (PathPrefix(`/poll-client`) || PathPrefix(`/assets`) || PathPrefix(`/static`) || PathPrefix(`/polls`) || PathPrefix(`/api/polls`)))"
+      - "traefik.http.middlewares.poll-strip.stripprefix.prefixes=/poll-client"
+      - "traefik.http.middlewares.poll-add-slash.redirectregex.regex=^(https?://[^/]+/poll-client)$$"
+      - "traefik.http.middlewares.poll-add-slash.redirectregex.replacement=$${1}/"
       - "traefik.http.services.poll-client.loadbalancer.server.port=80"
-      - "traefik.http.routers.poll-client.middlewares=poll-client-auth"
+      - "traefik.http.routers.poll-client.middlewares=poll-client-auth,poll-add-slash,poll-strip"
       - "traefik.http.middlewares.poll-client-auth.basicauth.users=${BASIC_AUTH_USERS}"
   poll-server:
     build: 

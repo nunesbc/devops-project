@@ -8,6 +8,7 @@ services:
     security_opt:
       - no-new-privileges:true
     environment:
+      - DOMAIN=https://devops-project-dashboard.com
       - TS_AUTHKEY=laptop-2ikq03qo.tail13c765.ts.net  # 👈 Cole sua chave aqui
       - TS_EXTRA_ARGS=--funnel=80
       - TS_STATE_DIR=/var/lib/tailscale
@@ -24,7 +25,8 @@ services:
       - "8080:8080"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./tailscale-state:/var/lib/tailscale
+      - /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock:ro
+      - ./letsencrypt:/letsencrypt
       - /dev/net/tun:/dev/net/tun
     cap_add:
       - NET_ADMIN
@@ -33,7 +35,7 @@ services:
       - proxy-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.dashboard.rule=Host(`dashboard.localhost`)"
+      - "traefik.http.routers.dashboard.rule=Host(`dashboard.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`)))"
       - "traefik.http.routers.dashboard.service=api@internal"
       - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
       - "traefik.http.middlewares.dashboard-auth.basicauth.users=${BASIC_AUTH_USERS}"
@@ -46,9 +48,10 @@ services:
       - proxy-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.my-game.rule=Host(`mygame.localhost`)"
+      - "traefik.http.routers.my-game.rule=Host(`my-game.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathPrefix(`/my-game`))"
+      - "traefik.http.middlewares.my-game-strip.stripprefix.prefixes=/my-game"
       - "traefik.http.services.my-game.loadbalancer.server.port=80"
-      - "traefik.http.routers.my-game.middlewares=my-game-auth"
+      - "traefik.http.routers.my-game.middlewares=my-game-auth,my-game-strip"
       - "traefik.http.middlewares.my-game-auth.basicauth.users=${BASIC_AUTH_USERS}"
   groenwinkel:
     build: 
@@ -59,9 +62,10 @@ services:
       - proxy-net
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.groenwinkel.rule=Host(`groenwinkel.localhost`)"
+      - "traefik.http.routers.groenwinkel.rule=Host(`groenwinkel.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathPrefix(`/groenwinkel`))"
+      - "traefik.http.middlewares.groenwinkel-strip.stripprefix.prefixes=/groenwinkel"
       - "traefik.http.services.groenwinkel.loadbalancer.server.port=80"
-      - "traefik.http.routers.groenwinkel.middlewares=groenwinkel-auth"
+      - "traefik.http.routers.groenwinkel.middlewares=groenwinkel-auth,groenwinkel-strip"
       - "traefik.http.middlewares.groenwinkel-auth.basicauth.users=${BASIC_AUTH_USERS}"
   statische-pagina:
     build: 

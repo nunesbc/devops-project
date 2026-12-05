@@ -200,7 +200,7 @@ De onderstaande tabel toont de geconfigureerde diensten in Traefik, hun respecti
 | Toepassing / Dienst | Domein / URL | Toegang / Authenticatie |
 |---|---|---|
 | Statische Pagina | http://devops-project.localhost | 🔐 Vereist login (BasicAuth) |
-| My Game | http://mygame.localhost | 🔐 Vereist login (BasicAuth) |
+| My Game | http://my-game.localhost | 🔐 Vereist login (BasicAuth) |
 | Groenwinkel | http://groenwinkel.localhost | 🔐 Vereist login (BasicAuth) |
 | Poll Manager (Frontend) | http://poll-manager.localhost | 🔐 Vereist login (BasicAuth) |
 | Note-Taking (Memos) | http://note-taking.localhost | 🔐 Vereist login (BasicAuth) |
