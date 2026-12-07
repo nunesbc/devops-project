@@ -8,7 +8,6 @@ services:
     security_opt:
       - no-new-privileges:true
     environment:
-      - DOMAIN=https://devops-project-dashboard.com
       - TS_AUTHKEY=laptop-2ikq03qo.tail13c765.ts.net  # 👈 Cole sua chave aqui
       - TS_EXTRA_ARGS=--funnel=80
       - TS_STATE_DIR=/var/lib/tailscale
