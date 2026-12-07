@@ -4,6 +4,8 @@ services:
       context: ./client
       dockerfile: Dockerfile
     container_name: poll-client
+    depends_on:
+      - poll-server
     networks:
       - frontend-net
       - proxy-net

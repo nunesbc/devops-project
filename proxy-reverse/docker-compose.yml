@@ -1,6 +1,5 @@
 include:
   - ../poll-manager/docker-compose.yml
-  - ../note-taking/docker-compose.yml
 services:
   traefik:
     image: traefik:v3.7
@@ -8,7 +7,7 @@ services:
     security_opt:
       - no-new-privileges:true
     environment:
-      - TS_AUTHKEY=laptop-2ikq03qo.tail13c765.ts.net  # 👈 Cole sua chave aqui
+      - TS_AUTHKEY=laptop-2ikq03qo.tail13c765.ts.net
       - TS_EXTRA_ARGS=--funnel=80
       - TS_STATE_DIR=/var/lib/tailscale
     command:
@@ -49,9 +48,9 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.my-game.rule=Host(`my-game.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathPrefix(`/my-game`))"
       - "traefik.http.middlewares.my-game-strip.stripprefix.prefixes=/my-game"
-      - "traefik.http.services.my-game.loadbalancer.server.port=80"
       - "traefik.http.routers.my-game.middlewares=my-game-auth,my-game-strip"
       - "traefik.http.middlewares.my-game-auth.basicauth.users=${BASIC_AUTH_USERS}"
+      - "traefik.http.services.my-game.loadbalancer.server.port=80"
   groenwinkel:
     build: 
       context: ../groenwinkel
@@ -76,9 +75,25 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.statische-pagina.rule=Host(`devops-project.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathPrefix(`/`))"
-      - "traefik.http.services.statische-pagina.loadbalancer.server.port=80"
-      - "traefik.http.routers.statische-pagina.middlewares=statische-pagina-auth"
+      - "traefik.http.routers.statische-pagina.middlewares=statische-pagina-auth,statische-pagina-strip"
+      - "traefik.http.middlewares.statische-pagina-strip.stripprefix.prefixes=/"
       - "traefik.http.middlewares.statische-pagina-auth.basicauth.users=${BASIC_AUTH_USERS}"
+      - "traefik.http.services.statische-pagina.loadbalancer.server.port=80"
+  portfolio-react:
+    build: 
+      context: ../portfolio-react
+      dockerfile: Dockerfile
+    container_name: portfolio-react
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.portfolio-react.rule=Host(`about-me.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathPrefix(`/about-me`))"
+      - "traefik.http.routers.portfolio-react.middlewares=portfolio-react-auth,portfolio-react-strip"
+      - "traefik.http.routers.portfolio-react.middlewares=portfolio-react-auth,portfolio-react-strip"
+      - "traefik.http.middlewares.portfolio-react-strip.stripprefix.prefixes=/about-me"
+      - "traefik.http.middlewares.portfolio-react-auth.basicauth.users=${BASIC_AUTH_USERS}"
+      - "traefik.http.services.portfolio-react.loadbalancer.server.port=80"
 networks:
   proxy-net:
     external: true
