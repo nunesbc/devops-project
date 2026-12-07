@@ -28,7 +28,7 @@ This repository documents a production-ready, self-hosted DevOps infrastructure 
 
 ## 1. Project Overview & Requirements
 
-The project's objective is to run a secure, modular, and easily reproducible self-hosted ecosystem that meets the following requirements:
+The project's objective is to run a secure, modular, and easily reproducible self-hosted ecosystem.
 
 * **Centralized Reverse Proxy**: Traefik manages HTTP traffic on port `80`, routing requests to each service based on host headers.
 * **Dynamic Daemon Listening (`docker.sock`)**: Traefik listens directly to the Docker daemon socket (`/var/run/docker.sock`) to discover running containers, parse routing labels, and update routes dynamically without service interruption.
@@ -53,7 +53,7 @@ The table below lists the services configured in Traefik, their local subdomains
 | **My Game** | `http://my-game.localhost` *(or `http://mygame.localhost`)* | `https://laptop-2ikq03qo.tail13c765.ts.net/my-game/` | 🔐 BasicAuth (`admin:123456`) |
 | **Groenwinkel** | `http://groenwinkel.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/groenwinkel/` | 🔐 BasicAuth (`admin:123456`) |
 | **Poll Manager (Frontend)** | `http://poll-manager.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/poll-client/` | 🔐 BasicAuth (`admin:123456`) |
-| **Portfolio React (About Me)** | `http://about-me.localhost` *(or `http://about-me.localhost`)* | `https://laptop-2ikq03qo.tail13c765.ts.net/about-me/` | 🔐 BasicAuth (`admin:123456`) |
+| **Portfolio React (About Me)** | `http://about-me.localhost`| `https://laptop-2ikq03qo.tail13c765.ts.net/about-me/` | 🔐 BasicAuth (`admin:123456`) |
 | **Traefik Dashboard** | `http://dashboard.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/dashboard/` | 🔐 BasicAuth (`admin:123456`) |
 
 ---
