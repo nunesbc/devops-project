@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Documentação de um ambiente DevOps self-hosted com containers, HTTPS, autenticação, backups e uma aplicação com banco de dados."
+      content="Technical documentation for a self-hosted DevOps infrastructure with Traefik, Tailscale, original applications, authentication, and an isolated database."
     />
     <title>Self-hosted Field Lab — Barbara Nunes</title>
     <link rel="stylesheet" href="./style.css" />
@@ -13,7 +13,7 @@
   <body>
     <header class="site-header">
       <div class="container nav">
-        <a class="identity" href="#inicio" aria-label="Início">
+        <a class="identity" href="#inicio" aria-label="Back to the top">
           <span class="identity-mark">BN</span>
           <span>
             Barbara Nunes
@@ -21,11 +21,11 @@
           </span>
         </a>
 
-        <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#projeto">Project</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#visao-geral">Overview</a>
           <a href="#servicos">Services</a>
-          <a href="#aplicacao">Aplications</a>
-          <a href="#metodo">Method</a>
+          <a href="#rotas">Routes</a>
+          <a href="#arquitetura">Architecture</a>
         </nav>
       </div>
     </header>
@@ -35,34 +35,30 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <p class="kicker">
-              DevOps · 2026/2027
+              <span>Technical documentation</span>
+              DevOps · Self-hosted
             </p>
             <h1>
               A small ecosystem of services,
-              <em>on its own infrastructure..</em>
+              <em>on its own infrastructure.</em>
             </h1>
             <p class="hero-intro">
-              Self-hosted environment project featuring containers, HTTPS, authentication, backups,
-              and an application with a database.
+              A container architecture that brings together software projects, security, automation, and public access in a single, reproducible environment built to evolve.
             </p>
             <div class="hero-actions">
-              <a class="button primary-button" href="#projeto">
-                Explore the system <span aria-hidden="true">↓</span>
+              <a class="button primary-button" href="#visao-geral">
+                Explore the project <span aria-hidden="true">↓</span>
               </a>
-              <a
-                class="text-link"
-                href="https://github.com/BarbaraCristinaNunes/poll-manager"
-                target="_blank"
-                rel="noreferrer"
-              >
-                View Poll Manager on GitHub <span aria-hidden="true">↗</span>
+              <a class="text-link" href="#arquitetura">
+                View architecture <span aria-hidden="true">↘</span>
               </a>
             </div>
           </div>
 
-          <aside class="specimen-plate" aria-label="Resumo da infraestrutura">
+          <aside class="specimen-plate" aria-label="Visual infrastructure summary">
             <div class="plate-meta">
-              <span>Nº 08+</span>
+              <span>Digital ecosystem</span>
+              <span>Study no. 01</span>
             </div>
             <div class="botanical-study" aria-hidden="true">
               <span class="stem"></span>
@@ -70,84 +66,78 @@
               <span class="leaf leaf-two"></span>
               <span class="leaf leaf-three"></span>
               <span class="leaf leaf-four"></span>
-              <span class="node node-one">https</span>
-              <span class="node node-two">auth</span>
+              <span class="node node-one">proxy</span>
+              <span class="node node-two">apps</span>
               <span class="node node-three">data</span>
             </div>
             <div class="plate-caption">
               <span>Fig. 01</span>
               <p>
-                Independent services coexisting within a controlled, protected, and
-                reproducible network.
+                Independent applications connected through a secure, declarative entry layer.
               </p>
             </div>
           </aside>
         </div>
       </section>
 
-      <section class="summary-strip" aria-label="Resumo do projeto">
+      <section class="summary-strip" aria-label="Architecture indicators">
         <div class="container summary-grid">
           <div>
-            <span class="summary-number">8+</span>
-            <p>running containers</p>
+            <span class="summary-number">05</span>
+            <p>original applications</p>
           </div>
           <div>
-            <span class="summary-number">5+</span>
-            <p>public services</p>
+            <span class="summary-number">06</span>
+            <p>public routes</p>
           </div>
           <div>
             <span class="summary-number">HTTPS</span>
-            <p>at all external access points</p>
+            <p>via Tailscale Funnel</p>
           </div>
           <div>
-            <span class="summary-number">1</span>
-            <p>private database</p>
+            <span class="summary-number">03</span>
+            <p>network layers</p>
+          </div>
+          <div>
+            <span class="summary-number">09</span>
+            <p>containers running simultaneously</p>
           </div>
         </div>
       </section>
 
-      <section class="project-section section container" id="projeto">
+      <section class="overview-section section container" id="visao-geral">
         <div class="section-heading">
           <div>
-            <h2>Self-hosted setup</h2>
+            <p class="section-index">01 / strategy</p>
+            <h2>Software and operations in one portfolio</h2>
           </div>
           <p class="section-lead">
-            OThe goal is to build an infrastructure that is secure, useful, and explainable,
-            not merely accumulating services, but selecting tools that address real needs.
+            Every application selected for this project is my own work. The infrastructure therefore becomes an opportunity to integrate software projects into a practical DevOps experience and bring them together in a professional portfolio.
           </p>
         </div>
 
-        <div class="project-layout">
-          <div class="research-note">
-            <span class="note-label">Central issue</span>
+        <div class="editorial-grid">
+          <article class="research-note">
+            <span class="note-label">Selection principle</span>
             <blockquote>
-              How can multiple services be kept accessible on the internet without losing control
-              over security, data, and maintenance?
+              Every service has a real purpose, and every technical decision can be explained.
             </blockquote>
             <p>
-              The solution is treated as a living system: each container has a specific function,
-              well-defined relationships, and only the necessary access.
-              A reverse proxy organizes incoming traffic, authentication provides protection, 
-              backups ensure preservation and versioning tracks evolution.
+              Rather than adding applications simply to reach a minimum count, this environment connects products that are already part of my journey as a software developer. One of them is my own portfolio; the others demonstrate different levels of complexity, from static websites to a full-stack platform with persistent data.
             </p>
-          </div>
+          </article>
 
-          <div class="folder-card">
-            <div class="folder-header">
-              <span>repository structure</span>
-              <span>7 entries</span>
-            </div>
-            <pre aria-label="Estrutura de diretórios"><code><span>self-hosted/</span>
-├── applicatie/
-├── authenticatie/
-├── backup/
-├── poll-manager/
-<b>│   ├── client/
-│   └── server/</b>
-├── proxy-reverse/
-├── statische-pagina/
-└── README.md</code></pre>
-          </div>
+          <aside class="field-note">
+            <span class="field-note-number">Note 01</span>
+            <h3>Project objectives</h3>
+            <ul>
+              <li>Publish applications with HTTPS and authentication.</li>
+              <li>Automate container discovery and routing.</li>
+              <li>Isolate the API and database on internal networks.</li>
+              <li>Document a reproducible infrastructure.</li>
+              <li>Connect development, operations, and portfolio work.</li>
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -155,162 +145,424 @@
         <div class="container">
           <div class="section-heading">
             <div>
-              <p class="section-index">02 / catalog</p>
-              <h2>Essential services</h2>
+              <p class="section-index">02 / technical catalog</p>
+              <h2>Ecosystem services</h2>
             </div>
             <p class="section-lead">
-              Each component occupies a specific niche within the environment
-              and contributes to the stability of the whole.
+              Each component was evaluated according to its function, the motivation behind its use, and the role it plays within the infrastructure.
             </p>
           </div>
 
-          <div class="service-list">
-            <article class="service-row">
-              <span class="service-index">01</span>
-              <div class="service-name">
-                <h3>Reverse proxy</h3>
-                <span>Infrastructure</span>
+          <div class="service-catalog">
+            <article class="service-entry featured-service">
+              <header class="service-entry-header">
+                <span class="service-order">01</span>
+                <div>
+                  <p class="service-kind">Edge infrastructure</p>
+                  <h3>Traefik Reverse Proxy</h3>
+                </div>
+                <span class="service-status">entry point</span>
+              </header>
+              <div class="service-entry-body">
+                <section>
+                  <h4>General use</h4>
+                  <p>
+                    Traefik is a dynamic edge router and reverse proxy designed for microservices and container infrastructure. It receives HTTP and HTTPS traffic and automatically forwards it to the correct service based on the configured domain and path.
+                  </p>
+                </section>
+                <section>
+                  <h4>Motivation</h4>
+                  <p>
+                    Its integration with Docker and Tailscale enables dynamic, secure external access. Unlike static proxies, new containers are discovered through labels without restarts or extensive configuration files. Declarative Compose configuration also makes advanced routing rules and middleware easier to manage.
+                  </p>
+                </section>
+                <section class="technical-note">
+                  <h4>Technical notes</h4>
+                  <p>
+                    It runs on the central bridge <code>proxy-net</code>. The
+                    <code>exposedByDefault=false</code> prevents accidental exposure; only services with <code>traefik.enable=true</code> are published. BasicAuth is centrally managed through an environment variable, while access to the Tailscale socket enables the Funnel.
+                  </p>
+                </section>
               </div>
-              <p>
-                Distributes HTTPS traffic among public services and centralizes network ingress.
-              </p>
-              <code>proxy-reverse/</code>
             </article>
 
-            <article class="service-row">
-              <span class="service-index">02</span>
-              <div class="service-name">
-                <h3>Authentication</h3>
-                <span>Security</span>
+            <article class="service-entry">
+              <header class="service-entry-header">
+                <span class="service-order">02</span>
+                <div>
+                  <p class="service-kind">Documentation</p>
+                  <h3>Static page</h3>
+                </div>
+                <span class="service-status">Nginx Alpine</span>
+              </header>
+              <div class="service-entry-body">
+                <section>
+                  <h4>General purpose</h4>
+                  <p>
+                    It serves as the project entry point and documentation hub, providing a clear overview of the infrastructure, microservices, and architectural decisions.
+                  </p>
+                </section>
+                <section>
+                  <h4>Motivation</h4>
+                  <p>
+                    HTML and CSS served by Nginx Alpine provide a small memory footprint and fast loading times. A database-backed CMS would add unnecessary complexity to a purely informational page.
+                  </p>
+                </section>
+                <section class="technical-note">
+                  <h4>Technical notes</h4>
+                  <p>
+                    The container listens internally on port 80 and connects to
+                    <code>proxy-net</code>. Traefik publishes both the local root route and the
+                    public Tailscale route, protected by the central authentication middleware.
+                  </p>
+                </section>
               </div>
-              <p>
-                Protects applications and establishes an access layer in front of the services.
-              </p>
-              <code>authenticatie/</code>
             </article>
 
-            <article class="service-row">
-              <span class="service-index">03</span>
-              <div class="service-name">
-                <h3>Static page</h3>
-                <span>Documentation</span>
+            <article class="service-entry">
+              <header class="service-entry-header">
+                <span class="service-order">03</span>
+                <div>
+                  <p class="service-kind">Interactive application</p>
+                  <h3>My Game</h3>
+                  <p class="service-subtitle">Rock, Paper, Scissors, Lizard, Spock</p>
+                </div>
+                <span class="service-status">Vanilla JS</span>
+              </header>
+              <div class="service-entry-body">
+                <section>
+                  <h4>General purpose</h4>
+                  <p>
+                    A responsive browser game in which the user plays against the computer, based on the expanded version of the classic Rock, Paper, Scissors concept.
+                  </p>
+                </section>
+                <section>
+                  <h4>Motivation</h4>
+                  <p>
+                    It demonstrates a rich client-side experience without a complex backend. Pure HTML5, CSS3, and JavaScript deliver efficient interaction without the overhead of a frontend framework.
+                  </p>
+                </section>
+                <section class="technical-note">
+                  <h4>Technical notes</h4>
+                  <p>
+                    Served by Nginx on <code>proxy-net</code>. Assets use relative paths, preventing
+                    errors when accessing <code>/my-game/</code>. The
+                    <code>my-game-strip</code> middleware removes this prefix before forwarding the
+                    request.
+                  </p>
+                </section>
               </div>
-              <p>
-                Nginx image that documents the composition, the choices made, and the operation of the environment.
-              </p>
-              <code>statische-pagina/</code>
             </article>
 
-            <article class="service-row">
-              <span class="service-index">04</span>
-              <div class="service-name">
-                <h3>Poll Manager</h3>
-                <span>Application + database</span>
+            <article class="service-entry">
+              <header class="service-entry-header">
+                <span class="service-order">04</span>
+                <div>
+                  <p class="service-kind">E-commerce frontend</p>
+                  <h3>Groenwinkel</h3>
+                </div>
+                <span class="service-status">Nginx Alpine</span>
+              </header>
+              <div class="service-entry-body">
+                <section>
+                  <h4>General purpose</h4>
+                  <p>
+                    A fruit and vegetable e-commerce web application with a product catalog and a dynamic client-side shopping cart.
+                  </p>
+                </section>
+                <section>
+                  <h4>Motivation</h4>
+                  <p>
+                    It represents an online storefront without introducing unnecessary persistence for static product data. The result is stable, fast, and well suited to mobile devices.
+                  </p>
+                </section>
+                <section class="technical-note">
+                  <h4>Technical notes</h4>
+                  <p>
+                    It listens on internal port 80 and uses <code>proxy-net</code>. Traefik accepts
+                    the local subdomain and public path <code>/groenwinkel/</code>; a StripPrefix
+                    middleware adjusts the URL before forwarding.
+                  </p>
+                </section>
               </div>
-              <p>
-                An application designed for creating polls, recording votes, and tracking results.
-              </p>
-              <code>poll-manager/</code>
             </article>
 
-            <article class="service-row">
-              <span class="service-index">05</span>
-              <div class="service-name">
-                <h3>Backup</h3>
-                <span>Resilience</span>
+            <article class="service-entry">
+              <header class="service-entry-header">
+                <span class="service-order">05</span>
+                <div>
+                  <p class="service-kind">Full-stack platform</p>
+                  <h3>Poll Manager</h3>
+                </div>
+                <span class="service-status">4 containers</span>
+              </header>
+              <div class="service-entry-body">
+                <section>
+                  <h4>General purpose</h4>
+                  <p>
+                    A platform for creating polls, defining active periods, recording votes, and tracking results. This service demonstrates full integration between the interface, API, persistence layer, and backup system.
+                  </p>
+                </section>
+                <section>
+                  <h4>Motivation</h4>
+                  <p>
+                    The application was already part of my software portfolio and was selected to apply containerization practices to a stateful architecture with internal dependencies and data that must be protected.
+                  </p>
+                </section>
+                <section class="technical-note">
+                  <h4>Technical notes</h4>
+                  <p>
+                    The React client is served by Nginx and forwards <code>/api/</code> to the Node.js/Express server. Sequelize accesses MySQL 8.0 exclusively through
+                    <code>db-net</code>. Databasus runs automated database backups.
+                  </p>
+                </section>
               </div>
-              <p>
-                Strategy for preserving volumes and data, with documented and testable restoration.
-              </p>
-              <code>backup/</code>
+            </article>
+
+            <article class="service-entry compact-service">
+              <header class="service-entry-header">
+                <span class="service-order">06</span>
+                <div>
+                  <p class="service-kind">Professional identity</p>
+                  <h3>Portfolio React</h3>
+                </div>
+                <span class="service-status">React + Nginx</span>
+              </header>
+              <div class="service-entry-body">
+                <section>
+                  <h4>General purpose</h4>
+                  <p>
+                    It presents my background, skills, and projects in an original application that is also part of the self-hosted environment.
+                  </p>
+                </section>
+                <section>
+                  <h4>Deployment</h4>
+                  <p>
+                    A multi-stage image builds the frontend with Node Alpine and serves the final files through Nginx Alpine. It is available through the public route
+                    <code>/about-me/</code>.
+                  </p>
+                </section>
+              </div>
             </article>
           </div>
-          <p class="catalog-note">
-            + três serviços adicionais escolhidos por utilidade pessoal, completando o mínimo de
-            oito containers.
+        </div>
+      </section>
+
+      <section class="routes-section section container" id="rotas">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">03 / route map</p>
+            <h2>One entry point, multiple destinations</h2>
+          </div>
+          <p class="section-lead">
+            During development, services use <code>.localhost</code> domains. Externally, Tailscale
+            Funnel centralizes HTTPS access while Traefik distributes each path.
           </p>
         </div>
+
+        <div class="route-table-wrap">
+          <table class="route-table">
+            <thead>
+              <tr>
+                <th scope="col">Application / service</th>
+                <th scope="col">Local route</th>
+                <th scope="col">Public path</th>
+                <th scope="col">Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Static page</th>
+                <td><code>devops-project.localhost</code></td>
+                <td><a href="https://laptop-2ikq03qo.tail13c765.ts.net/" class="my-link"><code>/</code></a></td>
+                <td><span class="auth-badge">BasicAuth</span></td>
+              </tr>
+              <tr>
+                <th scope="row">My Game</th>
+                <td><code>my-game.localhost</code></td>
+                <td><a href="https://laptop-2ikq03qo.tail13c765.ts.net/my-game/" class="my-link"><code>/my-game/</code></a></td>
+                <td><span class="auth-badge">BasicAuth</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Groenwinkel</th>
+                <td><code>groenwinkel.localhost</code></td>
+                <td><a href="https://laptop-2ikq03qo.tail13c765.ts.net/groenwinkel/" class="my-link"><code>/groenwinkel/</code></a></td>
+                <td><span class="auth-badge">BasicAuth</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Poll Manager</th>
+                <td><code>poll-manager.localhost</code></td>
+                <td><a href="https://laptop-2ikq03qo.tail13c765.ts.net/poll-client/" class="my-link"><code>/poll-client/</code></a></td>
+                <td><span class="auth-badge">BasicAuth</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Portfolio React</th>
+                <td><code>about-me.localhost</code></td>
+                <td><a href="https://laptop-2ikq03qo.tail13c765.ts.net/about-me/" class="my-link"><code>/about-me/</code></a></td>
+                <td><span class="auth-badge">BasicAuth</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Traefik Dashboard</th>
+                <td><code>dashboard.localhost</code></td>
+                <td><a href="https://laptop-2ikq03qo.tail13c765.ts.net/dashboard/" class="my-link"><code>/dashboard/</code></a></td>
+                <td><span class="auth-badge">BasicAuth</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="security-caption">
+          <span aria-hidden="true">※</span>
+          Credentials are not published in this documentation. Secrets remain in environment variables outside version control.
+        </p>
       </section>
 
-      <section class="application-section section container" id="aplicacao">
-        <div class="application-card">
-          <div class="app-copy">
-            <p class="section-index">03 / in-house application</p>
-            <h2>Poll Manager</h2>
-            <p class="app-subtitle">A voting system as an object of study.</p>
-            <p>
-              A full-stack application for creating polls, making them available for a set period,
-              and tracking votes. The project separates the client from the server and keeps 
-              the database isolated from the public internet.
-            </p>
-
-            <div class="technology-tags" aria-label="Tecnologias do Poll Manager">
-              <span>React</span>
-              <span>Material UI</span>
-              <span>Node.js</span>
-              <span>Sequelize</span>
-              <span>MariaDB</span>
+      <section class="architecture-section section" id="arquitetura">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-index">04 / topology</p>
+              <h2>From public access to private data</h2>
             </div>
-
-            <a
-              class="button outline-button"
-              href="https://github.com/BarbaraCristinaNunes/poll-manager"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Consult repository <span aria-hidden="true">↗</span>
-            </a>
+            <p class="section-lead">
+              Traffic enters through a single boundary. Public applications share the proxy network, while the Poll Manager API and database remain progressively isolated.
+            </p>
           </div>
 
-          <div class="data-study">
-            <div class="study-title">
-              <span>Data flow</span>
-              <span>Fig. 02</span>
-            </div>
-            <div class="data-flow" aria-label="Fluxo do Poll Manager">
-              <div class="data-node">
-                <small>Interface</small>
-                <strong>React client</strong>
-                <span>public</span>
-              </div>
-              <div class="flow-line"><span>request</span></div>
-              <div class="data-node">
-                <small>API</small>
-                <strong>Node server</strong>
-                <span>container</span>
-              </div>
-              <div class="flow-line"><span>Sequelize</span></div>
-              <div class="data-node private-node">
-                <small>Persistence</small>
-                <strong>MariaDB</strong>
-                <span>private network</span>
+          <div class="network-diagram" aria-label="Network architecture diagram">
+            <div class="network-layer public-layer">
+              <p class="layer-label">Public internet</p>
+              <div class="network-node main-node">
+                <span>HTTPS</span>
+                <strong>Tailscale Funnel</strong>
+                <small>public tailnet domain</small>
               </div>
             </div>
-            <p class="study-caption">
-              The database stores polls and options.
-              The API centralizes the operations for creating, querying, and tallying votes.
-            </p>
+
+            <div class="diagram-connector">
+              <span>Funnel · port 80</span>
+            </div>
+
+            <div class="network-layer host-layer">
+              <p class="layer-label">Host Linux</p>
+              <div class="host-resources">
+                <span>tailscaled.sock</span>
+                <span>/dev/net/tun</span>
+                <span>NET_ADMIN</span>
+                <span>NET_RAW</span>
+              </div>
+              <div class="network-node proxy-node">
+                <span>Entry layer</span>
+                <strong>Traefik v3.7</strong>
+                <small>routing · TLS · BasicAuth · StripPrefix</small>
+              </div>
+
+              <div class="branch-line" aria-hidden="true"></div>
+              <div class="apps-grid">
+                <div class="network-node app-node"><strong>Static page</strong><small>Nginx</small></div>
+                <div class="network-node app-node"><strong>My Game</strong><small>Vanilla JS</small></div>
+                <div class="network-node app-node"><strong>Groenwinkel</strong><small>Nginx</small></div>
+                <div class="network-node app-node poll-node"><strong>Poll Client</strong><small>React · Nginx</small></div>
+                <div class="network-node app-node"><strong>Portfolio</strong><small>React · Nginx</small></div>
+              </div>
+
+              <div class="poll-stack">
+                <div class="vertical-connector"><span>frontend-net</span></div>
+                <div class="network-node api-node">
+                  <span>Internal API</span>
+                  <strong>Poll Server</strong>
+                  <small>Node.js · Express · Sequelize</small>
+                </div>
+                <div class="vertical-connector"><span>db-net</span></div>
+                <div class="database-row">
+                  <div class="network-node database-node">
+                    <span>Persistence</span>
+                    <strong>MySQL 8.0</strong>
+                    <small>not publicly exposed</small>
+                  </div>
+                  <div class="network-node backup-node">
+                    <span>Backup</span>
+                    <strong>Databasus</strong>
+                    <small>automated copies</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="diagram-legend">
+              <span><i class="legend-public"></i> public access</span>
+              <span><i class="legend-proxy"></i> proxy-net</span>
+              <span><i class="legend-private"></i> internal networks</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="method-section section" id="metodo">
-        <div class="container method-layout">
-          <div class="method-intro">
-            <p class="section-index">04 / protocol</p>
-            <h2>Criteria for a good environment</h2>
+      <section class="directory-section section container" id="diretorios">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">05 / organization</p>
+            <h2>Project structure</h2>
+          </div>
+          <p class="section-lead">
+            Each application keeps its build context close to its code, while Traefik centralizes the composition and imports the services.
+          </p>
+        </div>
+
+        <div class="directory-layout">
+          <div class="folder-card expanded-folder-card">
+            <div class="folder-header">
+              <span>self-hosted/</span>
+              <span>main structure</span>
+            </div>
+            <pre aria-label="Directory structure"><code><span>.</span>
+├── proxy-reverse/
+│   ├── docker-compose.yml
+│   └── .env
+├── statische-pagina/
+│   ├── Dockerfile
+│   ├── index.html
+│   └── style.css
+├── my-game/
+│   ├── Dockerfile
+│   └── ...
+├── Groenwinkel/
+│   ├── Dockerfile
+│   ├── Groenwinkel.html
+│   └── ...
+├── poll-manager/
+│   ├── docker-compose.yml
+│   ├── .env
+│   ├── poll-client/
+│   ├── poll-server/
+│   ├── poll-db/
+│   └── poll-backup/
+└── portfolio-react/
+    └── Dockerfile</code></pre>
           </div>
 
-          <div class="requirements-grid">
-            <div class="requirement"><span>01</span><p>Hardware under my control</p></div>
-            <div class="requirement"><span>02</span><p>Public services via HTTPS</p></div>
-            <div class="requirement"><span>03</span><p>At least 8 containers</p></div>
-            <div class="requirement"><span>04</span><p>5 or more public routes</p></div>
-            <div class="requirement"><span>05</span><p>Bank on a private network</p></div>
-            <div class="requirement"><span>06</span><p>Centralized authentication</p></div>
-            <div class="requirement"><span>07</span><p>Recoverable backups</p></div>
-            <div class="requirement"><span>08</span><p>Versioned configuration</p></div>
-          </div>
+          <aside class="directory-notes">
+            <article>
+              <span>01</span>
+              <div>
+                <h3>Declarative configuration</h3>
+                <p>Services, networks, volumes, and labels remain described in Compose files.</p>
+              </div>
+            </article>
+            <article>
+              <span>02</span>
+              <div>
+                <h3>Isolated secrets</h3>
+                <p>Files <code>.env</code> stay out of the repository and hold sensitive data.</p>
+              </div>
+            </article>
+            <article>
+              <span>03</span>
+              <div>
+                <h3>Reproducible builds</h3>
+                <p>Each application has a documented image suited to its technology.</p>
+              </div>
+            </article>
+          </aside>
         </div>
       </section>
     </main>
@@ -319,7 +571,7 @@
       <div class="container footer-content">
         <div>
           <p class="footer-title">Self-hosted field lab</p>
-          <p>DevOps</p>
+          <p>DevOps, original software development, and scientific curiosity in the same ecosystem.</p>
         </div>
         <a href="#inicio">Back to top ↑</a>
       </div>
