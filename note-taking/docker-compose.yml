@@ -1,29 +1,64 @@
 services:
-  memos:
-    image: neosmemo/memos:stable
-    container_name: memos
-    ports:
-      - "5230:5230"
+  ts-memos:
+    image: tailscale/tailscale:latest
+    container_name: ts-memos
+    hostname: note-taking
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_SERVE_CONFIG=/config/ts-memos-serve.json
+      - TS_USERSPACE=true
     volumes:
-      - ./memos-data:/var/opt/memos
+      - ./ts-memos-state:/var/lib/tailscale
+      - ./ts-memos-serve.json:/config/ts-memos-serve.json:ro
+    cap_add:
+      - net_admin
     restart: unless-stopped
     networks:
       - proxy-net
     labels:
-      - "traefik.enable=true" 
-      - "traefik.http.routers.memos.entrypoints=web"
-      - "traefik.http.routers.memos.priority=200"
+      - "traefik.enable=true"
+      
+      # ----------------------------------------------------
+      # 1. ROTEADOR PROTEGIDO (BasicAuth EXCLUSIVO na raiz /)
+      # Prioridade 10: Pede a senha apenas no primeiro acesso à página inicial
+      # ----------------------------------------------------
+      - "traefik.http.routers.memos-root.entrypoints=web"
+      - "traefik.http.routers.memos-root.priority=10"
+      - "traefik.http.routers.memos-root.rule=(Host(`note-taking.localhost`) && PathExact(`/`)) || (Host(`note-taking.tail13c765.ts.net`) && PathExact(`/`)) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && PathExact(`/note-taking/`))"
+      - "traefik.http.routers.memos-root.middlewares=memos-auth,memos-strip"
+      - "traefik.http.routers.memos-root.service=memos-service"
 
-      - "traefik.http.routers.memos.rule=Host(`note-taking.localhost`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && (PathPrefix(`/note-taking`) || PathPrefix(`/memos.api`) || ((PathPrefix(`/api`) || PathPrefix(`/assets`)) && HeaderRegexp(`Referer`, `.*/note-taking.*`))))"
-      
-      - "traefik.http.middlewares.memos-headers.headers.customrequestheaders.X-Forwarded-Proto=https"
+      # ----------------------------------------------------
+      # 2. ROTEADOR PÚBLICO (Navegação interna da SPA, Assets e APIs)
+      # Prioridade 1: Libera sub-rotas, scripts e chamadas AJAX sem conflito com o JWT
+      # ----------------------------------------------------
+      - "traefik.http.routers.memos-public.entrypoints=web"
+      - "traefik.http.routers.memos-public.priority=1"
+      - "traefik.http.routers.memos-public.rule=Host(`note-taking.localhost`) || Host(`note-taking.tail13c765.ts.net`) || (Host(`laptop-2ikq03qo.tail13c765.ts.net`) && (PathPrefix(`/note-taking`) || PathPrefix(`/assets`) || PathPrefix(`/api`) || PathPrefix(`/memos.api`) || PathPrefix(`/site.webmanifest`)))"
+      - "traefik.http.routers.memos-public.middlewares=memos-add-slash,memos-strip"
+      - "traefik.http.routers.memos-public.service=memos-service"
+
+      # ----------------------------------------------------
+      # MIDDLEWARES E SERVIÇO
+      # ----------------------------------------------------
+      - "traefik.http.middlewares.memos-add-slash.redirectregex.regex=^(https?://[^/]+/note-taking)$$"
+      - "traefik.http.middlewares.memos-add-slash.redirectregex.replacement=$${1}/"
       - "traefik.http.middlewares.memos-strip.stripprefix.prefixes=/note-taking"
-      - "traefik.http.routers.memos.middlewares=memos-strip,memos-headers"
-      - "traefik.http.routers.memos.service=memos-service"
-      
+      - "traefik.http.middlewares.memos-auth.basicauth.users=${BASIC_AUTH_USERS}"
       - "traefik.http.services.memos-service.loadbalancer.server.port=5230"
-      #- "traefik.http.middlewares.memos-auth.basicauth.users=${BASIC_AUTH_USERS}"
-    
+  memos:
+    image: neosmemo/memos:stable
+    container_name: memos
+    network_mode: service:ts-memos
+    depends_on:
+      - ts-memos
+    environment:
+      - MEMOS_INSTANCE_URL=https://ts.net
+    volumes:
+      - ./memos-data:/var/opt/memos
+    restart: unless-stopped
+
 networks:
   proxy-net:
     external: true

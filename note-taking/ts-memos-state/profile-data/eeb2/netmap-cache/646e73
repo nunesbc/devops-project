@@ -1,0 +1,1 @@
+{"DNS":{"Routes":{"tail13c765.ts.net.":null,"ts.net.":[{"Addr":"199.247.155.53"},{"Addr":"2620:111:8007::53"}]},"Domains":["tail13c765.ts.net"],"Proxied":true,"CertDomains":["note-taking.tail13c765.ts.net"],"ExitNodeFilteredSet":[".ts.net",".tailscale.net"]}}
