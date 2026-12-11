@@ -49,10 +49,10 @@ The table below lists the services configured in Traefik, their local subdomains
 
 | Application / Service | Local Path (`.localhost`) | Public Path (Tailscale Funnel) | Access / Authentication |
 | :--- | :--- | :--- | :--- |
-| **Static Page** | `http://devops-project.localhost` *(or `http://devops.localhost`)* | `https://laptop-2ikq03qo.tail13c765.ts.net/` | 🔐 BasicAuth (`admin:123456`) |
-| **My Game** | `http://my-game.localhost` *(or `http://mygame.localhost`)* | `https://laptop-2ikq03qo.tail13c765.ts.net/my-game/` | 🔐 BasicAuth (`admin:123456`) |
+| **Static Page** | `http://devops-project.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/` | 🔐 BasicAuth (`admin:123456`) |
+| **My Game** | `http://my-game.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/my-game/` | 🔐 BasicAuth (`admin:123456`) |
 | **Groenwinkel** | `http://groenwinkel.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/groenwinkel/` | 🔐 BasicAuth (`admin:123456`) |
-| **Poll Manager (Frontend)** | `http://poll-manager.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/poll-client/` | 🔐 BasicAuth (`admin:123456`) |
+| **Poll Manager (Frontend)** | `http://poll-client.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/poll-client/` | 🔐 BasicAuth (`admin:123456`) |
 | **Portfolio React (About Me)** | `http://about-me.localhost`| `https://laptop-2ikq03qo.tail13c765.ts.net/about-me/` | 🔐 BasicAuth (`admin:123456`) |
 | **Traefik Dashboard** | `http://dashboard.localhost` | `https://laptop-2ikq03qo.tail13c765.ts.net/dashboard/` | 🔐 BasicAuth (`admin:123456`) |
 
